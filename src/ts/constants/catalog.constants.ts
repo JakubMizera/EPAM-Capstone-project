@@ -1,0 +1,3 @@
+export const CATALOG_INITIAL_PAGE = 1;
+export const CATALOG_ITEMS_PER_PAGE = 12;
+export const CATALOG_TOP_BEST_SETS_LIMIT = 5;

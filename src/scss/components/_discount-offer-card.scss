@@ -1,0 +1,69 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.discount-offer-card {
+  @include overlay;
+
+  background-image: url("../../src/assets/images/Homepage/offer of the month image.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  box-shadow: $container-shadow;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+
+  .discount-section {
+    padding: $space-3xl;
+
+    @include mobile {
+      padding: $space-md;
+    }
+  }
+
+  .discount-section-left {
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-weight: $font-weight-extra-bold;
+      font-size: $font-size-6xl;
+
+      @include desktop {
+        font-size: $font-size-5xl;
+      }
+
+      @include mobile {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    p {
+      font-size: $font-size-md;
+      text-align: center;
+
+      @include mobile {
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  .discount-section-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $space-md;
+
+    @include mobile {
+      align-items: center;
+      text-align: center;
+    }
+  }
+}

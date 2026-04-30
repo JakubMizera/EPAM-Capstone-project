@@ -1,0 +1,81 @@
+@use "./../abstracts/mixins" as *;
+@use "./../abstracts/variables" as *;
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-xs 0;
+}
+
+.form-label {
+  font-weight: $font-weight-bold;
+  font-size: $font-size-sm;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: $space-2xs;
+  border: 2px solid $primary-color;
+  background-color: $primary-color-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  caret-color: $primary-color;
+}
+
+.form-textarea {
+  min-height: $space-5xl;
+  resize: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border: 2px solid $primary-color-hover;
+}
+
+.form-property-required {
+  color: $primary-color;
+}
+
+.form-error {
+  min-height: $space-lg;
+  font-size: $font-size-2xs;
+  color: $form-status-color-error;
+}
+
+.form-status {
+  min-height: $space-lg;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+.form-status.success {
+  color: $form-status-color-success;
+}
+
+.form-status.error {
+  color: $form-status-color-error;
+}
+
+.form-input.input-invalid,
+.form-textarea.input-invalid {
+  border-color: $form-status-color-error;
+}
+
+.form-input.input-valid,
+.form-textarea.input-valid {
+  border-color: $form-status-color-success;
+}
+
+.checkbox {
+  width: $space-md;
+  height: $space-md;
+  accent-color: $primary-color;
+  cursor: pointer;
+}
+
+.review-textarea {
+  min-height: $product-review-textarea-height;
+}

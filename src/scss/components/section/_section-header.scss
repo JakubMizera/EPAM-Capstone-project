@@ -1,0 +1,11 @@
+@use "./../../abstracts/variables" as *;
+@use "./../../abstracts/mixins" as *;
+
+.section-header {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-extra-bold;
+
+  @include mobile {
+    font-size: $font-size-md;
+  }
+}

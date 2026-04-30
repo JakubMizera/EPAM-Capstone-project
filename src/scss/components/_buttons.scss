@@ -1,0 +1,76 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.button {
+  text-align: center;
+  color: $primary-color-white;
+  background-color: $primary-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $space-xs;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-sm;
+
+  @include mobile {
+    font-size: $font-size-xs;
+  }
+}
+
+.button:hover {
+  background-color: $primary-color-hover;
+}
+
+.button:visited,
+.button:hover,
+.button:active {
+  color: $primary-color-white;
+}
+
+.home-hero-button {
+  width: $button-width-sm;
+  height: $button-height-md;
+}
+
+.product-button {
+  width: $button-width-xs;
+  height: $button-height-sm;
+  font-size: $font-size-xs;
+}
+
+.offer-button {
+  width: $button-width-md;
+  height: $button-height-md;
+}
+
+.submit-button {
+  width: $space-4xl;
+  height: $space-xl;
+  font-size: $font-size-xs;
+}
+
+.cart-checkout-button {
+  margin-top: $space-md;
+  width: $button-width-lg;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.review-star-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: $star-rating-color;
+  font-size: $font-size-md;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}

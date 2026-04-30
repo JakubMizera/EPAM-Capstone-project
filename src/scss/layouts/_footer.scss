@@ -1,0 +1,167 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+footer {
+  .footer-benefits {
+    background-color: $footer-background-color;
+    background-image: url("../../src/assets/icons/footer/vector-lines.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-size: cover;
+    color: $primary-color-white;
+
+    @include mobile {
+      padding-inline: $space-xs;
+    }
+
+    .footer-benefits-container {
+      display: flex;
+      flex-direction: column;
+      gap: $space-xl;
+      padding: $space-xl 0;
+
+      .footer-benefits-title {
+        @include mobile {
+          text-align: center;
+        }
+      }
+
+      .footer-benefits-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $space-2xl;
+
+        @include tablet {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: $space-lg;
+        }
+
+        @include mobile {
+          grid-template-columns: 1fr;
+          gap: $space-lg;
+        }
+
+        .footer-benefit {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: $space-sm;
+          min-height: $space-2xl;
+
+          img {
+            width: $space-2xl;
+            height: auto;
+          }
+        }
+      }
+    }
+  }
+
+  .footer-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .footer-main-top {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: $space-4xl;
+      padding: $space-4xl $space-xs;
+
+      @include mobile {
+        grid-template-columns: 1fr;
+        gap: $space-lg;
+        padding: $space-xs;
+      }
+
+      .footer-main-left {
+        display: flex;
+        flex-direction: column;
+        gap: $space-xl;
+
+        .footer-link-list {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+
+          @include mobile {
+            grid-template-columns: 1fr;
+            justify-content: center;
+          }
+
+          .footer-column {
+            .footer-list {
+              display: flex;
+              flex-direction: column;
+              gap: $space-xs;
+
+              a {
+                @include mobile {
+                  font-size: $font-size-2xs;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .footer-text {
+        line-height: 1.8rem;
+        text-align: justify;
+
+        @include mobile {
+          font-size: $font-size-2xs;
+        }
+      }
+
+      .footer-title {
+        padding: $space-md 0;
+
+        @include mobile {
+          font-size: $font-size-xs;
+        }
+      }
+
+      .footer-main-right {
+        display: flex;
+        flex-direction: column;
+        gap: $space-3xl;
+
+        @include tablet {
+          gap: $space-lg;
+        }
+
+        .footer-contact-list {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1fr 1fr;
+          gap: $space-md $space-2xl;
+
+          @include desktop {
+            grid-template-columns: 1fr;
+            gap: $space-lg;
+            font-size: $font-size-2xs;
+          }
+
+          .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: $space-sm;
+            height: $space-lg;
+
+            .date-wrapper {
+              display: flex;
+              flex-direction: column;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .footer-copyright {
+    color: $footer-copyright-color;
+    padding: $space-md;
+  }
+}

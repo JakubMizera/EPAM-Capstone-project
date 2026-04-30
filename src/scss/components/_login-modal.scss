@@ -1,0 +1,166 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+}
+
+.login-modal.is-open {
+  display: flex;
+}
+
+.login-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 45%);
+}
+
+.login-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: $login-modal-width;
+  padding: $space-lg;
+  background-color: $primary-color-white;
+  box-shadow: $container-shadow;
+}
+
+.login-modal-title {
+  margin-bottom: $space-md;
+  text-align: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+}
+
+.login-modal-close-button {
+  position: absolute;
+  top: $space-xs;
+  right: $space-xs;
+  border: none;
+  background-color: transparent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-password-wrapper {
+  position: relative;
+}
+
+.login-password-input {
+  padding-right: $space-2xl;
+}
+
+.login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: $space-xs;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  color: $secondary-text-color;
+  font-size: $font-size-md;
+  cursor: pointer;
+}
+
+.login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin: $space-sm 0 $space-lg;
+}
+
+.login-remember-label {
+  display: flex;
+  align-items: center;
+  gap: $space-2xs;
+  color: $secondary-text-color;
+  font-size: $font-size-2xs;
+  cursor: pointer;
+}
+
+.login-forgot-password-link {
+  color: $primary-color;
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-bold;
+}
+
+.login-forgot-password-link:hover {
+  color: $primary-color-hover;
+}
+
+.login-submit-button {
+  width: 100%;
+  min-height: $space-2xl;
+  text-transform: uppercase;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@include mobile {
+  .login-modal-content {
+    padding: $space-lg;
+  }
+
+  .login-form-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: $space-xs;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $space-xl;
+  height: $space-xl;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.login-password-toggle-icon {
+  width: $space-md;
+  height: $space-md;
+  display: block;
+}
+
+.login-password-toggle::after {
+  content: "";
+  position: absolute;
+  width: $space-lg;
+  height: 2px;
+  background-color: $secondary-text-color;
+  transform: rotate(-45deg) scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.login-password-toggle.is-password-hidden::after {
+  transform: rotate(-45deg) scaleX(1);
+}
+
+.login-password-toggle:hover::after {
+  background-color: $secondary-text-color;
+}

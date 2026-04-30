@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best shop</title>
+    <link rel="stylesheet" href="../../dist/css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="product">
+    <header>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="header-socials">
+            <a href="#" aria-label="Facebook"
+              ><img src="./../assets/icons/header/facebook.svg"
+            /></a>
+            <a href="#" aria-label="Twitter"
+              ><img src="./../assets/icons/header/twitter.svg"
+            /></a>
+            <a href="#" aria-label="Instagram"
+              ><img src="./../assets/icons/header/instagram.svg"
+            /></a>
+          </div>
+          <div class="logo">
+            <a href="./../index.html" aria-label="Best Shop">
+              <div class="logo-wrapper">
+                <img src="./../assets/icons/header/best-shop-logo.svg" />
+              </div>
+              best shop</a
+            >
+          </div>
+          <div class="header-actions">
+            <button
+              id="account-button"
+              class="account-button"
+              type="button"
+              aria-label="Open login modal"
+            >
+              <img src="./../assets/icons/header/user.svg" alt="account-icon" />
+            </button>
+            <a
+              href="./cart.html"
+              class="header-cart-button"
+              aria-label="Shopping Cart"
+              ><img src="./../assets/icons/header/shopping-cart.svg" />
+              <span class="header-cart-counter" data-cart-counter></span>
+            </a>
+
+            <button
+              class="hamburger-button"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="main-navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+        <div class="header-bottom">
+          <nav>
+            <ul>
+              <li>
+                <a href="./../index.html" class="nav-link">Home</a>
+              </li>
+              <li>
+                <a href="./catalog.html" class="nav-link"
+                  >Catalog<img src="./../assets/icons/header/arrow.svg"
+                /></a>
+              </li>
+              <li>
+                <a href="./about.html" class="nav-link">About Us</a>
+              </li>
+              <li>
+                <a href="./contact.html" class="nav-link">Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-socials-mobile">
+            <a href="#" aria-label="Facebook">
+              <img src="./../assets/icons/header/facebook.svg" />
+            </a>
+            <a href="#" aria-label="Twitter">
+              <img src="./../assets/icons/header/twitter.svg" />
+            </a>
+            <a href="#" aria-label="Instagram">
+              <img src="./../assets/icons/header/instagram.svg" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="product-page container">
+      <section class="product-details-section">
+        <div class="product-gallery">
+          <div class="product-main-image-wrapper">
+            <img
+              id="product-main-image"
+              class="product-main-image"
+              src=""
+              alt=""
+            />
+          </div>
+
+          <div id="product-thumbnails" class="product-thumbnails"></div>
+        </div>
+
+        <div class="product-info">
+          <h1 id="product-name" class="header-section"></h1>
+
+          <div class="product-rating-row">
+            <div id="product-rating" class="product-rating"></div>
+            <span class="product-review-count">(1 Client Review)</span>
+          </div>
+
+          <p id="product-price" class="product-price"></p>
+
+          <p class="product-description">
+            The new Global Explorer Max Comfort Suitcase Pro is a bold
+            reimagining of travel essentials, designed to elevate every journey.
+            Made with at least 30% recycled materials, its lightweight yet
+            impact-resistant shell combines eco-conscious innovation with rugged
+            durability.
+          </p>
+
+          <p class="product-description">
+            The ergonomic handle and GlideMotion spinner wheels ensure
+            effortless mobility while making a statement in sleek design.
+            Inside, the modular compartments and adjustable straps keep your
+            belongings secure and neatly organized, no matter the destination.
+          </p>
+
+          <div class="product-options">
+            <label class="product-option">
+              <span>Size</span>
+              <select id="product-size-select">
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </label>
+
+            <label class="product-option">
+              <span>Color</span>
+              <select id="product-color-select">
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="black">Black</option>
+                <option value="grey">Grey</option>
+                <option value="yellow">Yellow</option>
+                <option value="pink">Pink</option>
+              </select>
+            </label>
+
+            <label class="product-option">
+              <span>Category</span>
+              <select id="product-category-select">
+                <option value="">Choose option</option>
+                <option value="carry-ons">Carry-ons</option>
+                <option value="suitcases">Suitcases</option>
+                <option value="luggage sets">Luggage sets</option>
+                <option value="kids' luggage">Kids' luggage</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="product-cart-row">
+            <div class="product-quantity">
+              <button id="quantity-decrease" type="button">-</button>
+              <span id="quantity-value">1</span>
+              <button id="quantity-increase" type="button">+</button>
+            </div>
+
+            <button id="product-add-to-cart" class="button product-add-to-cart">
+              Add To Cart
+            </button>
+          </div>
+
+          <div class="product-payment">
+            <span>Payment:</span>
+            <img src="./../assets/icons/product/visa-pay-logo.svg" />
+            <img src="./../assets/icons/product/american-express-logo.svg" />
+            <img src="./../assets/icons/product/master-card-logo.svg" />
+            <img src="./../assets/icons/product/paypal-logo.svg" />
+          </div>
+        </div>
+      </section>
+
+      <section class="product-tabs-section">
+        <div class="product-tabs">
+          <button class="product-tab-button is-active" data-tab="details">
+            Details
+          </button>
+          <button class="product-tab-button" data-tab="reviews">Reviews</button>
+          <button class="product-tab-button" data-tab="shipping">
+            Shipping Policy
+          </button>
+        </div>
+
+        <div id="product-tab-content" class="product-tab-content"></div>
+      </section>
+
+      <section class="products-display container">
+        <h2 class="section-header underline-header">You May Also Like</h2>
+        <div id="you-may-also-like-list" class="products-display-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <section class="footer-benefits">
+        <div class="footer-benefits-container container">
+          <h2 class="footer-benefits-title">Our Benefits</h2>
+
+          <div class="footer-benefits-list">
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img1.svg" alt="globe" />
+              </div>
+              <p class="footer-benefit-text">
+                Velit nisl sodales eget donec quis. volutpat orci.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img
+                  src="./../assets/icons/footer/img2.svg"
+                  alt="delivery-truck"
+                />
+              </div>
+              <p class="footer-benefit-text">
+                Dolor eu varius. Morbi fermentum velit nisl.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img3.svg" alt="coins" />
+              </div>
+              <p class="footer-benefit-text">
+                Malesuada fames ac ante ipsum primis in faucibus.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img4.svg" alt="biretta" />
+              </div>
+              <p class="footer-benefit-text">
+                Nisl sodales eget donec quis. volutpat orci.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-main container">
+        <div class="footer-main-top">
+          <div class="footer-main-left">
+            <div class="footer-link-list">
+              <div class="footer-column">
+                <h3 class="footer-title"><a href="./about.html" />About Us</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Organisation</a></li>
+                  <li><a href="#">Partners</a></li>
+                  <li><a href="#">Clients</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-column">
+                <h3 class="footer-title">Interesting Links</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Photo Gallery</a></li>
+                  <li><a href="#">Our Team</a></li>
+                  <li><a href="#">Socials</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-column">
+                <h3 class="footer-title">Achievements</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Winning Awards</a></li>
+                  <li><a href="#">Press</a></li>
+                  <li><a href="#">Our Amazing Clients</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-shipping">
+              <h3 class="footer-title">Shipping Information</h3>
+              <p class="footer-text">
+                Nulla eleifend pulvinar purus, molestie euismod odio imperdiet
+                ac. Ut sit amet erat nec nibh rhoncus varius in non lorem. Donec
+                interdum, lectus in convallis pulvinar, enim elit porta sapien,
+                vel finibus erat felis sed neque. Etiam aliquet neque sagittis
+                erat tincidunt aliquam.
+              </p>
+            </div>
+          </div>
+          <div class="footer-main-right">
+            <div class="footer-contact">
+              <h3 class="footer-title">
+                <a href="./contact.html" />Contact Us
+              </h3>
+              <p class="footer-text">
+                Bendum dolor eu varius. Morbi fermentum velitsodales egetonec.
+                volutpat orci. Sed ipsum felis, tristique egestas et, convallis
+                ac velitn consequat nec luctus.
+              </p>
+            </div>
+
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/phone.svg" alt="phone" />
+                <span>Phone: (+63) 236 6322</span>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/mail.svg" alt="mail" />
+                <span>public@news.com</span>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/timer.svg" alt="clock" />
+                <div class="date-wrapper">
+                  <span>Mon - Fri: 10am - 6pm</span
+                  ><span>Sat - Sun: 10am - 6pm</span>
+                </div>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/map-pin.svg" alt="map-pin" />
+                <span>639 Jade Valley,<br />Washington Dc</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-main-bottom">
+          <p class="footer-copyright">© Copyright 2026</p>
+        </div>
+      </section>
+    </footer>
+
+    <script type="module" src="./../../dist/js/main.js"></script>
+  </body>
+</html>

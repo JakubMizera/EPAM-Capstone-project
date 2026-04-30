@@ -1,0 +1,240 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: $primary-color-white;
+  width: 100%;
+
+  .header-inner {
+    display: flex;
+    flex-direction: column;
+    max-width: $breakpoint-desktop;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: $space-3xl;
+    padding-inline: $space-md;
+    border-bottom: 1px solid $header-border-color;
+
+    .header-socials {
+      height: 21px;
+      display: flex;
+      gap: $space-xs;
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    .logo {
+      height: 37px;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $primary-color;
+      text-transform: uppercase;
+
+      @include mobile {
+        font-size: $font-size-md;
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+      }
+
+      .logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 32px;
+        width: 32px;
+        border-radius: 8px;
+        background-color: $primary-color;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+
+      .account-button {
+        outline: none;
+        border: none;
+        background-color: $primary-color-white;
+        cursor: pointer;
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+
+        @include mobile {
+          height: $space-md;
+          width: $space-md;
+        }
+      }
+    }
+
+    a > img {
+      @include mobile {
+        height: $space-md;
+      }
+    }
+
+    .hamburger-button {
+      display: none;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+
+      span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 4px auto;
+        background-color: $primary-color;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      @include mobile {
+        display: block;
+      }
+    }
+  }
+
+  .header-bottom {
+    padding: $space-md 0;
+
+    .header-socials-mobile {
+      display: none;
+
+      @include mobile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: $space-md;
+        padding: $space-lg 0;
+        border-top: 1px solid $header-border-color;
+      }
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: $space-md;
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-2xs;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-bold;
+
+        img {
+          width: $space-sm;
+          flex-shrink: 0;
+        }
+      }
+
+      .nav-link:hover {
+        color: $primary-color;
+      }
+
+      .nav-link-active {
+        color: $primary-color;
+      }
+
+      .nav-link-active:hover {
+        color: $primary-color-hover;
+      }
+    }
+
+    @include mobile {
+      display: none;
+      padding: 0;
+      border-bottom: 1px solid $header-border-color;
+
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      li {
+        width: 100%;
+      }
+
+      nav ul .nav-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: $space-md;
+        text-align: center;
+      }
+    }
+  }
+
+  &.is-open {
+    .header-bottom {
+      @include mobile {
+        display: block;
+      }
+    }
+
+    .hamburger-button {
+      span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      span:nth-child(2) {
+        opacity: 0;
+      }
+
+      span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+.header-cart-button {
+  position: relative;
+}
+
+.header-cart-counter {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: $primary-color;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.header-cart-counter.is-visible {
+  display: flex;
+}

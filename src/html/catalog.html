@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best shop</title>
+    <link rel="stylesheet" href="../../dist/css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="catalog">
+    <header>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="header-socials">
+            <a href="#" aria-label="Facebook"
+              ><img src="./../assets/icons/header/facebook.svg"
+            /></a>
+            <a href="#" aria-label="Twitter"
+              ><img src="./../assets/icons/header/twitter.svg"
+            /></a>
+            <a href="#" aria-label="Instagram"
+              ><img src="./../assets/icons/header/instagram.svg"
+            /></a>
+          </div>
+          <div class="logo">
+            <a href="./../index.html" aria-label="Best Shop">
+              <div class="logo-wrapper">
+                <img src="./../assets/icons/header/best-shop-logo.svg" />
+              </div>
+              best shop</a
+            >
+          </div>
+          <div class="header-actions">
+            <button
+              id="account-button"
+              class="account-button"
+              type="button"
+              aria-label="Open login modal"
+            >
+              <img src="./../assets/icons/header/user.svg" alt="account-icon" />
+            </button>
+            <a
+              href="./cart.html"
+              class="header-cart-button"
+              aria-label="Shopping Cart"
+              ><img src="./../assets/icons/header/shopping-cart.svg" />
+              <span class="header-cart-counter" data-cart-counter></span>
+            </a>
+
+            <button
+              class="hamburger-button"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="main-navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+        <div class="header-bottom">
+          <nav>
+            <ul>
+              <li>
+                <a href="./../index.html" class="nav-link">Home</a>
+              </li>
+              <li>
+                <a href="./catalog.html" class="nav-link nav-link-active"
+                  >Catalog<img src="./../assets/icons/header/arrow.svg"
+                /></a>
+              </li>
+              <li>
+                <a href="./about.html" class="nav-link">About Us</a>
+              </li>
+              <li>
+                <a href="./contact.html" class="nav-link">Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-socials-mobile">
+            <a href="#" aria-label="Facebook">
+              <img src="./../assets/icons/header/facebook.svg" />
+            </a>
+            <a href="#" aria-label="Twitter">
+              <img src="./../assets/icons/header/twitter.svg" />
+            </a>
+            <a href="#" aria-label="Instagram">
+              <img src="./../assets/icons/header/instagram.svg" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="catalog-page">
+      <section class="catalog-toolbar container">
+        <p id="catalog-results-count"></p>
+
+        <div class="catalog-toolbar-actions">
+          <button
+            class="button"
+            id="catalog-filter-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="catalog-filters"
+          >
+            Filters
+          </button>
+
+          <div class="catalog-sort">
+            <select class="catalog-sort-select" id="catalog-sort-select">
+              <option value="default">Default Sorting</option>
+              <option value="priceAsc">Price: Low to High</option>
+              <option value="priceDesc">Price: High to Low</option>
+              <option value="popularityDesc">Popularity</option>
+              <option value="ratingDesc">Rating</option>
+            </select>
+          </div>
+
+          <div class="catalog-search">
+            <input
+              class="catalog-search-input"
+              id="catalog-search-input"
+              type="text"
+              placeholder="Search Models"
+            />
+
+            <button
+              id="catalog-search-button"
+              class="catalog-search-button"
+              type="button"
+              aria-label="Search products"
+            >
+              <img
+                src="./../assets/icons/catalog/search.svg"
+                alt="search-icon"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="catalog-filters catalog-filters-hidden container"
+        id="catalog-filters"
+      >
+        <h2 class="catalog-filters-title">Filters</h2>
+        <div class="catalog-filters-fields">
+          <div class="catalog-filter-dropdown" id="catalog-size-dropdown">
+            <button
+              class="catalog-filter-dropdown-button"
+              type="button"
+              data-filter-button
+            >
+              Size
+            </button>
+            <ul class="catalog-filter-dropdown-menu">
+              <li>
+                <button type="button" data-size-value="" class="is-selected">
+                  All sizes
+                </button>
+              </li>
+              <li>
+                <button type="button" data-size-value="S">S</button>
+              </li>
+              <li>
+                <button type="button" data-size-value="M">M</button>
+              </li>
+              <li>
+                <button type="button" data-size-value="L">L</button>
+              </li>
+              <li>
+                <button type="button" data-size-value="XL">XL</button>
+              </li>
+              <li>
+                <button type="button" data-size-value="S-L">S-L</button>
+              </li>
+              <li>
+                <button type="button" data-size-value="S, M, XL">
+                  S, M, XL
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="catalog-filter-dropdown" id="catalog-color-dropdown">
+            <button
+              class="catalog-filter-dropdown-button"
+              type="button"
+              data-filter-button
+            >
+              Color
+            </button>
+            <ul class="catalog-filter-dropdown-menu">
+              <li>
+                <button type="button" data-color-value="" class="is-selected">
+                  All colors
+                </button>
+              </li>
+              <li>
+                <button type="button" data-color-value="red">Red</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="blue">Blue</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="green">Green</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="black">Black</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="grey">Grey</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="yellow">Yellow</button>
+              </li>
+              <li>
+                <button type="button" data-color-value="pink">Pink</button>
+              </li>
+            </ul>
+          </div>
+          <div class="catalog-filter-dropdown" id="catalog-category-dropdown">
+            <button
+              class="catalog-filter-dropdown-button"
+              type="button"
+              data-filter-button
+            >
+              Category
+            </button>
+            <ul class="catalog-filter-dropdown-menu">
+              <li>
+                <button
+                  type="button"
+                  data-category-value=""
+                  class="is-selected"
+                >
+                  All categories
+                </button>
+              </li>
+              <li>
+                <button type="button" data-category-value="carry-ons">
+                  Carry-ons
+                </button>
+              </li>
+              <li>
+                <button type="button" data-category-value="suitcases">
+                  Suitcases
+                </button>
+              </li>
+              <li>
+                <button type="button" data-category-value="luggage sets">
+                  Luggage sets
+                </button>
+              </li>
+              <li>
+                <button type="button" data-category-value="kids' luggage">
+                  Kids' luggage
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="catalog-filter-dropdown" id="catalog-sale-dropdown">
+            <button
+              class="catalog-filter-dropdown-button"
+              type="button"
+              data-filter-button
+            >
+              Sales
+            </button>
+            <ul class="catalog-filter-dropdown-menu">
+              <li>
+                <button type="button" data-sale-value="" class="is-selected">
+                  All products
+                </button>
+              </li>
+              <li>
+                <button type="button" data-sale-value="true">Sale</button>
+              </li>
+              <li>
+                <button type="button" data-sale-value="false">No sale</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="catalog-filters-actions">
+          <button
+            class="button"
+            id="catalog-clear-filters-button"
+            type="button"
+          >
+            Clear Filters
+          </button>
+          <button class="button" id="catalog-hide-filters-button" type="button">
+            Hide Filters
+          </button>
+        </div>
+      </section>
+
+      <div class="container catalog-container">
+        <section class="products-display catalog-products-display">
+          <div
+            class="products-display-list"
+            id="catalog-products-display-list"
+          ></div>
+          <div class="catalog-pagination" id="catalog-pagination"></div>
+        </section>
+
+        <section class="catalog-best-sets-section">
+          <h3>Top Best Sets</h3>
+          <div class="catalog-best-sets" id="catalog-best-sets"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <section class="footer-benefits">
+        <div class="footer-benefits-container container">
+          <h2 class="footer-benefits-title">Our Benefits</h2>
+
+          <div class="footer-benefits-list">
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img1.svg" alt="globe" />
+              </div>
+              <p class="footer-benefit-text">
+                Velit nisl sodales eget donec quis. volutpat orci.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img
+                  src="./../assets/icons/footer/img2.svg"
+                  alt="delivery-truck"
+                />
+              </div>
+              <p class="footer-benefit-text">
+                Dolor eu varius. Morbi fermentum velit nisl.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img3.svg" alt="coins" />
+              </div>
+              <p class="footer-benefit-text">
+                Malesuada fames ac ante ipsum primis in faucibus.
+              </p>
+            </article>
+
+            <article class="footer-benefit">
+              <div class="footer-benefit-icon">
+                <img src="./../assets/icons/footer/img4.svg" alt="biretta" />
+              </div>
+              <p class="footer-benefit-text">
+                Nisl sodales eget donec quis. volutpat orci.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-main container">
+        <div class="footer-main-top">
+          <div class="footer-main-left">
+            <div class="footer-link-list">
+              <div class="footer-column">
+                <h3 class="footer-title"><a href="./about.html" />About Us</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Organisation</a></li>
+                  <li><a href="#">Partners</a></li>
+                  <li><a href="#">Clients</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-column">
+                <h3 class="footer-title">Interesting Links</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Photo Gallery</a></li>
+                  <li><a href="#">Our Team</a></li>
+                  <li><a href="#">Socials</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-column">
+                <h3 class="footer-title">Achievements</h3>
+                <ul class="footer-list">
+                  <li><a href="#">Winning Awards</a></li>
+                  <li><a href="#">Press</a></li>
+                  <li><a href="#">Our Amazing Clients</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-shipping">
+              <h3 class="footer-title">Shipping Information</h3>
+              <p class="footer-text">
+                Nulla eleifend pulvinar purus, molestie euismod odio imperdiet
+                ac. Ut sit amet erat nec nibh rhoncus varius in non lorem. Donec
+                interdum, lectus in convallis pulvinar, enim elit porta sapien,
+                vel finibus erat felis sed neque. Etiam aliquet neque sagittis
+                erat tincidunt aliquam.
+              </p>
+            </div>
+          </div>
+          <div class="footer-main-right">
+            <div class="footer-contact">
+              <h3 class="footer-title">
+                <a href="./contact.html" />Contact Us
+              </h3>
+              <p class="footer-text">
+                Bendum dolor eu varius. Morbi fermentum velitsodales egetonec.
+                volutpat orci. Sed ipsum felis, tristique egestas et, convallis
+                ac velitn consequat nec luctus.
+              </p>
+            </div>
+
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/phone.svg" alt="phone" />
+                <span>Phone: (+63) 236 6322</span>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/mail.svg" alt="mail" />
+                <span>public@news.com</span>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/timer.svg" alt="clock" />
+                <div class="date-wrapper">
+                  <span>Mon - Fri: 10am - 6pm</span
+                  ><span>Sat - Sun: 10am - 6pm</span>
+                </div>
+              </li>
+              <li class="footer-contact-item">
+                <img src="./../assets/icons/footer/map-pin.svg" alt="map-pin" />
+                <span>639 Jade Valley,<br />Washington Dc</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-main-bottom">
+          <p class="footer-copyright">© Copyright 2026</p>
+        </div>
+      </section>
+    </footer>
+
+    <script type="module" src="./../../dist/js/main.js"></script>
+  </body>
+</html>

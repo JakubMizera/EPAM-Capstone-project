@@ -1,0 +1,21 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.info-container-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: $space-3xl 0;
+  gap: $space-lg;
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: $space-md;
+  }
+}

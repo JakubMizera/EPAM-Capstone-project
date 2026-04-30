@@ -1,0 +1,8 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.underline-header {
+  border-bottom: 2px solid $primary-color;
+  padding-bottom: $space-md;
+  margin-bottom: $space-2xl;
+}

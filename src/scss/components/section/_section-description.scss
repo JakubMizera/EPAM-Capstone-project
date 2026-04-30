@@ -1,0 +1,12 @@
+@use "./../../abstracts/variables" as *;
+@use "./../../abstracts/mixins" as *;
+
+.section-description {
+  color: $secondary-text-color;
+  font-size: $font-size-sm;
+  padding-bottom: $space-xl;
+
+  @include mobile {
+    font-size: $font-size-xs;
+  }
+}

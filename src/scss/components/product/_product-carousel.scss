@@ -1,0 +1,88 @@
+@use "./../../abstracts/variables" as *;
+@use "./../../abstracts/mixins" as *;
+
+.product-carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+
+  p {
+    padding-bottom: $space-xl;
+  }
+
+  .carousel-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+  }
+
+  .product-carousel-list {
+    display: flex;
+    gap: $space-md;
+    transition: transform 0.5s ease-in-out;
+    width: max-content;
+    user-select: none;
+
+    .carousel-item {
+      flex: 0 0 $carousel-item-width;
+      height: $carousel-item-height;
+      position: relative;
+      overflow: hidden;
+      color: $primary-color-white;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      gap: $space-md;
+      padding: $space-xl;
+      box-shadow: 0 10px 24px rgb(0, 0, 0, 0.2);
+
+      .carousel-item-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: scale(1);
+        transition: transform 0.4s ease;
+        z-index: 0;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(0, 0, 0, 0.35);
+        z-index: 1;
+      }
+
+      h3,
+      p {
+        position: relative;
+        z-index: 2;
+      }
+
+      h3 {
+        font-size: $font-size-md;
+      }
+
+      p {
+        font-size: $font-size-sm;
+        padding-bottom: 0;
+      }
+
+      &:hover .carousel-item-bg {
+        transform: scale(1.08);
+      }
+    }
+  }
+}

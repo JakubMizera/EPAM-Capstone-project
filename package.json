@@ -1,0 +1,42 @@
+{
+  "name": "fundamentals-project-ts-template",
+  "version": "1.0.0",
+  "description": "Capstone Project TS Template",
+  "main": "index.js",
+  "scripts": {
+    "compile": "npm run compile:scss && npm run compile:ts",
+    "compile:scss": "sass src/scss:dist/css",
+    "compile:ts": "tsc",
+    "watch:scss": "sass --watch src/scss:dist/css",
+    "watch:ts": "tsc --watch",
+    "serve": "live-server . --port=7000 --open=src/index.html",
+    "build": "npm run compile:scss && npm run compile:ts",
+    "dev": "npm run compile && concurrently \"npm run watch:scss\" \"npm run watch:ts\" \"npm run serve\"",
+    "lint:ts": "eslint \"src/ts/**/*.ts\"",
+    "lint:ts:fix": "eslint \"src/ts/**/*.ts\" --fix",
+    "lint:scss": "stylelint \"src/scss/**/*.scss\"",
+    "lint:scss:fix": "stylelint \"src/scss/**/*.scss\" --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [],
+  "author": "Jakub Mizera",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.2.0",
+    "live-server": "^1.2.2",
+    "postcss": "^8.5.10",
+    "postcss-scss": "^4.0.9",
+    "sass": "^1.99.0",
+    "stylelint": "^17.8.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-scss": "^7.0.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.2"
+  }
+}

@@ -1,0 +1,16 @@
+@use "./../abstracts/mixins" as *;
+@use "./../abstracts/variables" as *;
+
+.container {
+  width: 100%;
+  max-width: $breakpoint-desktop;
+  margin: 0 auto;
+
+  @include desktop {
+    max-width: $breakpoint-tablet;
+  }
+
+  @include tablet {
+    max-width: $breakpoint-mobile;
+  }
+}

@@ -1,0 +1,61 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.contact-page-hero {
+  background-image: url("./../../src/assets/images/Contact-Us/banner-image.jpg");
+}
+
+.contact-feedback {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2xl;
+  padding-bottom: $space-5xl;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-feedback-bg {
+    background-image: url("./../../src/assets/images/Contact-Us/feedback-image.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @include mobile {
+      min-height: $min-breakpoint;
+    }
+  }
+
+  .contact-feedback-content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    padding: 0 $space-md;
+
+    @include mobile {
+      text-align: center;
+    }
+
+    .contact-feedback-header {
+      font-size: $font-size-lg;
+    }
+
+    .contact-feedback-description {
+      font-size: $font-size-sm;
+    }
+
+    .contact-feedback-form {
+      @include mobile {
+        display: flex;
+        flex-direction: column;
+      }
+
+      button {
+        @include mobile {
+          align-self: center;
+        }
+      }
+    }
+  }
+}

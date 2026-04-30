@@ -1,0 +1,179 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.home-showcase {
+  padding-top: $space-2xl;
+  padding-bottom: $space-5xl;
+  background-color: $homepage-background-color;
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-md;
+    min-height: $hero-min-height;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: $space-lg;
+
+      @include desktop {
+        padding: $space-md;
+      }
+
+      h1 {
+        font-weight: $font-weight-extra-bold;
+        font-size: $font-size-3xl;
+        line-height: 5rem;
+
+        @include mobile {
+          font-size: $font-size-xl;
+          line-height: 3rem;
+        }
+      }
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+
+        @include mobile {
+          width: min(100%, 320px);
+        }
+      }
+    }
+  }
+}
+
+.home-promo {
+  margin-top: -$space-3xl;
+  padding-bottom: $space-3xl;
+
+  .home-promo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: $container-shadow;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .promo-left {
+    background-color: $primary-color-white;
+    padding: $space-3xl;
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+
+    @include mobile {
+      padding: $space-md;
+    }
+
+    .cmo-container {
+      display: flex;
+      gap: $space-sm;
+
+      img {
+        height: 93px;
+      }
+
+      .cmo-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: $space-xs;
+
+        .cmo-name {
+          font-weight: $font-weight-bold;
+          font-size: $font-size-sm;
+        }
+      }
+    }
+  }
+
+  .promo-right {
+    @include overlay;
+
+    background-image: url("../../src/assets/images/Homepage/suitcases main banner.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: $space-3xl;
+    gap: $space-lg;
+    color: $primary-color-white;
+
+    @include mobile {
+      padding: $space-md;
+      align-items: center;
+    }
+  }
+}
+
+.customers-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xs;
+
+  .customers-feedback-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-md;
+    padding-bottom: $space-3xl;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .customers-feedback-container {
+      display: flex;
+      flex-direction: column;
+      gap: $space-md;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: $space-xl;
+      box-shadow: $container-shadow;
+
+      @include mobile {
+        width: 90%;
+      }
+
+      p {
+        font-size: $font-size-sm;
+
+        @include mobile {
+          font-size: $font-size-xs;
+        }
+      }
+
+      .customer-name-address {
+        color: $primary-color;
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+
+        @include mobile {
+          font-size: $font-size-xs;
+        }
+      }
+    }
+  }
+}

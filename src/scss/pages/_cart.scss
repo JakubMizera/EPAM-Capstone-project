@@ -1,0 +1,361 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.cart-page-hero {
+  @include overlay;
+
+  min-height: 229px;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $primary-color-white;
+  text-align: center;
+  background-image: url("./../../src/assets/images/My Cart/banner image.jpg");
+}
+
+.cart-content {
+  padding-top: $space-4xl;
+  padding-bottom: $space-5xl;
+
+  @include tablet {
+    padding-inline: $space-md;
+  }
+
+  @include mobile {
+    padding-top: $space-2xl;
+    padding-bottom: $space-3xl;
+  }
+}
+
+.cart-table-wrapper {
+  width: 100%;
+  overflow-x: visible;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+
+  thead {
+    background-color: $secondary-text-color;
+    color: $primary-color-white;
+    text-transform: uppercase;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+  }
+
+  th {
+    padding: $space-md $space-sm;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid $primary-color;
+  }
+
+  td {
+    padding: $space-md $space-sm;
+    vertical-align: middle;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.cart-product-image-cell {
+  width: $cart-product-image-cell-width;
+}
+
+.cart-product-image {
+  width: $cart-product-image-width;
+  height: $cart-product-image-height;
+  object-fit: contain;
+}
+
+.cart-product-name {
+  min-width: $cart-product-name-width;
+}
+
+.cart-product-size,
+.cart-product-color,
+.cart-product-price,
+.cart-product-total {
+  white-space: nowrap;
+}
+
+.cart-product-quantity {
+  white-space: nowrap;
+}
+
+.cart-quantity-button {
+  border: none;
+  background: transparent;
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  cursor: pointer;
+  padding: $space-xs;
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.cart-quantity-value {
+  display: inline-block;
+  min-width: $space-md;
+  text-align: center;
+}
+
+.cart-delete-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: $space-xs;
+
+  img {
+    width: $space-md;
+    height: $space-md;
+    display: block;
+  }
+
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
+.cart-empty-row {
+  td {
+    padding: $space-xl;
+    text-align: center;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+  }
+}
+
+@include tablet {
+  .cart-empty-row {
+    border: none;
+    box-shadow: none;
+  }
+
+  .cart-empty-row td {
+    display: block;
+    padding: $space-xl $space-md;
+    border: 1px solid $primary-color;
+    text-align: center;
+  }
+
+  .cart-empty-row td::before {
+    display: none;
+  }
+}
+
+.cart-actions-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: flex-start;
+  gap: $space-2xl;
+  padding-top: $space-xl;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+  }
+
+  &.is-hidden {
+    display: none;
+  }
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+
+  @include mobile {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cart-continue-button,
+  .cart-clear-button {
+    min-width: 180px;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+}
+
+.cart-summary {
+  width: 100%;
+  background-color: $secondary-text-color;
+  color: $primary-color-white;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  @include tablet {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  @include mobile {
+    padding: $space-md;
+  }
+
+  .cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    padding-bottom: $space-sm;
+    border-bottom: 1px solid $primary-color;
+
+    &:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    span,
+    strong {
+      color: $primary-color-white;
+    }
+  }
+
+  .cart-summary-row-total {
+    font-size: $font-size-md;
+    font-weight: $font-weight-extra-bold;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cart-status {
+    min-height: 20px;
+    margin: 0;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $primary-color-white;
+
+    &.success {
+      color: #72e572;
+    }
+
+    &.error {
+      color: #ffd7d7;
+    }
+  }
+
+  .is-hidden {
+    display: none;
+  }
+}
+
+@include tablet {
+  .cart-table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+  }
+
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+    width: 100%;
+  }
+
+  .cart-table tr {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cart-table tbody tr {
+    padding: $space-md;
+    border: 1px solid $primary-color;
+    box-shadow: $container-shadow;
+  }
+
+  .cart-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-md;
+    width: 100%;
+    padding: $space-sm 0;
+    border-bottom: 1px solid $header-border-color;
+    text-align: right;
+    font-size: $font-size-xs;
+  }
+
+  .cart-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-weight: $font-weight-bold;
+    text-align: left;
+  }
+
+  .cart-product-image-cell {
+    justify-content: center;
+  }
+
+  .cart-product-image-cell::before {
+    display: none;
+  }
+
+  .cart-product-image {
+    width: 120px;
+    height: 150px;
+  }
+
+  .cart-product-name {
+    min-width: 0;
+  }
+
+  .cart-quantity-controls {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-xs;
+  }
+
+  .cart-product-size,
+  .cart-product-color,
+  .cart-product-price,
+  .cart-product-total,
+  .cart-product-quantity {
+    white-space: normal;
+  }
+
+  .cart-empty-row {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .cart-empty-row td {
+    display: block;
+    width: 100%;
+    padding: $space-xl $space-md;
+    border: 1px solid $primary-color;
+    text-align: center;
+  }
+
+  .cart-empty-row td::before {
+    display: none;
+  }
+}

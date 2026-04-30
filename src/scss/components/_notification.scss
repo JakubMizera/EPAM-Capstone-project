@@ -1,0 +1,25 @@
+@use "./../abstracts/variables" as *;
+
+.notification-popup {
+  position: fixed;
+  top: $space-xl;
+  left: 50%;
+  z-index: 15;
+  transform: translate(-50%, -20px);
+  padding: $space-sm $space-lg;
+  background-color: $primary-color-white;
+  border: 2px solid $form-status-color-error;
+  color: $form-status-color-error;
+  box-shadow: $container-shadow;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.notification-popup.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}

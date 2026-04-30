@@ -1,0 +1,1 @@
+export type PageName = "home" | "catalog" | "product" | "cart" | "contact" | "about";

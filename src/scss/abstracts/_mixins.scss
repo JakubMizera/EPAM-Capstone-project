@@ -1,0 +1,50 @@
+@use "./variables" as *;
+
+@mixin overlay($bg: $overlay-dark) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $bg;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin products-grid($desktop-columns, $tablet-columns: 2, $mobile-columns: 1) {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat($desktop-columns, 1fr);
+  gap: $space-xl;
+
+  @include desktop {
+    grid-template-columns: repeat($tablet-columns, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat($mobile-columns, 1fr);
+  }
+}

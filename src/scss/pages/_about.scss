@@ -1,0 +1,86 @@
+@use "./../abstracts/variables" as *;
+@use "./../abstracts/mixins" as *;
+
+.about-page-hero {
+  background-image: url("./../../src/assets/images/About-Us/banner-image.jpg");
+}
+
+.about-featured-promo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: $space-3xl;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+
+  .about-featured-promo-content {
+    padding: $space-md;
+
+    .about-promo-header {
+      padding-bottom: $space-md;
+    }
+
+    .about-promo-description {
+      color: $secondary-text-color;
+    }
+  }
+
+  .about-featured-promo-bg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      inline-size: 100%;
+    }
+  }
+}
+
+.about-team-portfolio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .portfolio-header {
+    border-bottom: 2px solid $primary-color;
+    margin-bottom: $space-2xl;
+  }
+
+  .team-member-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-lg;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      width: 90%;
+    }
+
+    .team-member-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      img {
+        inline-size: 100%;
+      }
+
+      .name-header {
+        font-size: $font-size-md;
+        padding: $space-sm;
+      }
+
+      .title-description {
+        font-size: $font-size-xs;
+        padding-bottom: $space-sm;
+      }
+    }
+  }
+}
+
+.about-discount-offer-card {
+  padding: $space-3xl 0;
+}
